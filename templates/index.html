@@ -1,0 +1,60 @@
+<!-- html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Word Document Formatter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <h1 class="title-accent">Word Document Formatter</h1>
+        <form id="uploadForm" enctype="multipart/form-data">
+            <label for="fileInput">Select a Word Document:</label>
+            <input type="file" id="fileInput" name="file" accept=".docx" required />
+
+            <div class="row">
+                <label for="fontName">Font family:</label>
+                <select id="fontName" name="fontName">
+                    <option value="Calibri" selected>Calibri</option>
+                    <option value="Arial">Arial</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Cambria">Cambria</option>
+                    <option value="Garamond">Garamond</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Tahoma">Tahoma</option>
+                    <option value="Verdana">Verdana</option>
+                    <option value="Manrope">Manrope</option>
+                </select>
+            </div>
+
+         
+            <div class="row">
+                <label for="fontSize">Font size (pt):</label>
+                <input type="number" id="fontSize" name="fontSize" min="6" max="72" step="0.5" value="12" />
+            </div>
+
+
+            <div class="row">
+                <label for="format">Choose your format:</label>
+                <select name="formatType" id="formatType">
+                    <option value="standard" selected>Standard</option>
+                    <option value="multilevel">Multilevel</option>
+                </select>
+                 
+                <!-- <select id="format" name="Format">
+                    <option value="Normal" selected>Standard</option>
+                    <option value="Level">Multilevel</option>
+                </select> -->
+            </div>
+
+
+            <button type="submit" id="submitBtn">Format Document</button>
+        </form>
+        <div id="message"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+/* css */
+:root {
+    --bg1: #eef1f7;
+    --bg2: #f7f4f9;
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --accent1: #6a5acd;
+    --accent2: #00c2ff;
+    --success: #17b978;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box }
+
+body {
+    font-family: Calibri, sans-serif;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    background-size: 200% 200%;
+    animation: bgShift 18s ease-in-out infinite;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+    background: #fff;
+    padding: 24px 28px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    animation: floatIn 700ms ease forwards;
+    transform: translateY(8px);
+    opacity: 0;
+}
+
+/* Title accent with animated gradient */
+.title-accent {
+    font-size: 26px;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: titleSweep 4s ease-in-out infinite;
+    letter-spacing: 0.3px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+label {
+    font-size: 16px;
+    color: #444;
+}
+
+input[type="file"],
+select,
+input[type="number"] {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: box-shadow 220ms ease, transform 180ms ease, border-color 220ms ease;
+    outline: none;
+}
+
+input[type="file"]:hover,
+select:hover,
+input[type="number"]:hover {
+    transform: translateY(-1px);
+}
+
+input[type="file"]:focus,
+select:focus,
+input[type="number"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.18);
+}
+
+button {
+    position: relative;
+    background-image: linear-gradient(135deg, var(--primary), #2f7dff);
+    background-size: 200% 200%;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 200ms ease, box-shadow 200ms ease, background-position 400ms ease;
+    box-shadow: 0 8px 16px rgba(0, 123, 255, 0.25);
+    overflow: hidden; /* for ripple */
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background-position: 100% 0%;
+    box-shadow: 0 12px 24px rgba(0, 123, 255, 0.35);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button.loading {
+    cursor: progress;
+    animation: pulseGlow 1.2s ease-in-out infinite;
+}
+
+/* Ripple effect element inserted via JS */
+button .ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255, 255, 255, 0.5);
+    animation: rippleAnim 600ms ease-out;
+    pointer-events: none;
+}
+
+/* Message area and loader */
+#message {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #333;
+    min-height: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#message.loading {
+    color: #555;
+}
+
+#message .spinner {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(0,0,0,0.15);
+    border-top-color: var(--primary);
+    animation: spin 900ms linear infinite;
+}
+
+#message a {
+    color: var(--success);
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    display: inline-block;
+    transform: translateY(6px);
+    opacity: 0;
+    animation: linkReveal 600ms ease forwards;
+}
+
+#message a:hover {
+    text-decoration: underline;
+}
+
+/* Keyframes */
+@keyframes floatIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes titleSweep {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes bgShift {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes linkReveal {
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes rippleAnim {
+    to { transform: scale(12); opacity: 0; }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 8px 16px rgba(0, 123, 255, 0.25); }
+    50% { box-shadow: 0 8px 22px rgba(0, 123, 255, 0.38); }
+}
